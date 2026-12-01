@@ -16,8 +16,6 @@ async function deviceKey() {
 async function makeAssertion(privateKey: CryptoKey, counter: number, clientDataHash: Uint8Array, rpBundle = bundleId) {
   const counterBytes = new Uint8Array(4);
   new DataView(counterBytes.buffer).setUint32(0, counter);
-  // Same shape a real iPhone sends: AT and ED flags set, no credential data,
-  // then the extensions map.
   const extensions = encodeCbor(new Map<string, string | Uint8Array>([
     ['apple_bundle_version_01', '1'],
     ['apple_validation_category_01', new Uint8Array([3, 0, 0, 0])],

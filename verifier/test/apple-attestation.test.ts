@@ -8,8 +8,6 @@ async function sampleInput(overrides: Partial<Parameters<typeof verifyAttestatio
   return {
     attestation: APPLE_SAMPLE.attestation,
     keyId: APPLE_SAMPLE.keyId,
-    // Apple's sample passed the raw challenge bytes to attestKey as clientDataHash
-    // (its expected composite ends with them), so the nonce is SHA-256(authData || challenge).
     clientDataHash: utf8(APPLE_SAMPLE.challenge),
     teamId: APPLE_SAMPLE.teamId,
     bundleId: APPLE_SAMPLE.bundleId,
@@ -63,7 +61,6 @@ describe('verifyAttestation with Apple\'s official sample', () => {
 
   it('rejects a tampered certificate signature', async () => {
     const bytes = base64ToBytes(APPLE_SAMPLE.attestation);
-    // Byte 300 falls inside the leaf certificate's signed TBS data.
     bytes[300] = bytes[300]! ^ 0x01;
     const verdict = await verifyAttestation(await sampleInput({ attestation: bytesToBase64(bytes) }));
     expect(verdict).toMatchObject({ ok: false, failure: 'certificateChain' });

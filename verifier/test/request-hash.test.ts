@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { bytesToBase64Url } from '../src/encoding.js';
 import { androidRequestHash, bindingHash } from '../src/request-hash.js';
 
-// Same vectors as android/src/test/.../RequestHashTest.kt, so the plugin and the
-// backend agree on SHA-256(challenge || requestData) and its base64url form.
 const challenge = new Uint8Array(32).map((_, index) => index);
 const hello = new TextEncoder().encode('hello');
 

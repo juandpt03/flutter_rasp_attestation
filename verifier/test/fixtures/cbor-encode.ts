@@ -1,4 +1,3 @@
-/** Tiny CBOR encoder for building test assertions (text keys; byte, text or uint values). */
 export function encodeCbor(value: Map<string, Uint8Array | number | string>): Uint8Array<ArrayBuffer> {
   const out: number[] = [];
   const head = (major: number, length: number) => {
@@ -25,7 +24,6 @@ export function encodeCbor(value: Map<string, Uint8Array | number | string>): Ui
   return new Uint8Array(out);
 }
 
-/** Web Crypto returns r || s; App Attest assertions carry DER signatures. */
 export function rawToDerSignature(raw: Uint8Array): Uint8Array {
   const integer = (bytes: Uint8Array) => {
     let start = 0;

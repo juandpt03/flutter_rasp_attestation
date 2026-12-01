@@ -5,7 +5,6 @@ export interface AuthenticatorData {
   rpIdHash: Bytes;
   flags: number;
   counter: number;
-  /** Present only in attestations (attested credential data flag). */
   aaguid?: Bytes;
   credentialId?: Bytes;
   extensions?: Map<CborValue, CborValue>;
@@ -13,11 +12,6 @@ export interface AuthenticatorData {
 
 const ATTESTED_CREDENTIAL_DATA = 0x40;
 
-/**
- * WebAuthn authenticator data layout used by App Attest. Only attestations
- * carry attested credential data: real assertions also set the AT flag but
- * go straight to the extensions map, so the caller says which one it has.
- */
 export function parseAuthenticatorData(
   data: Bytes,
   { hasCredentialData }: { hasCredentialData: boolean },
@@ -41,7 +35,6 @@ export function parseAuthenticatorData(
     offset += idLength;
     offset = decodeCborItem(data, offset).end;
   }
-  // App Attest appends the extensions map without always setting the ED flag.
   if (offset < data.length) {
     const { value } = decodeCborItem(data, offset);
     if (value instanceof Map) parsed.extensions = value;

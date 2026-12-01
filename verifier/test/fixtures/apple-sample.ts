@@ -1,8 +1,3 @@
-/**
- * Official sample from Apple's "Attestation Object Validation Guide":
- * https://developer.apple.com/documentation/devicecheck/attestation-object-validation-guide
- * Its leaf certificate is valid from 2026-04-20T18:13:12Z to 2026-04-23T18:13:12Z.
- */
 export const APPLE_SAMPLE = {
   teamId: '1234567890',
   bundleId: 'com.example.myapp',

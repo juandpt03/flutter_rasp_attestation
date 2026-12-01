@@ -1,10 +1,3 @@
-/**
- * Apple App Attestation Root CA, pinned.
- * Source: https://www.apple.com/certificateauthority/Apple_App_Attestation_Root_CA.pem
- * (linked from https://www.apple.com/certificateauthority/private/), fetched 2026-11-30.
- * SHA-256 fingerprint: 1C:B9:82:3B:A2:8B:A6:AD:2D:33:A0:06:94:1D:E2:AE:4F:51:3E:F1:D4:E8:31:B9:F7:E0:FA:7B:62:42:C9:32
- * Valid until 2045-03-15. Replace it if Apple rotates the root.
- */
 export const APPLE_APP_ATTESTATION_ROOT_CA = `
 -----BEGIN CERTIFICATE-----
 MIICITCCAaegAwIBAgIQC/O+DvHN0uD7jG5yH2IXmDAKBggqhkjOPQQDAzBSMSYw

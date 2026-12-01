@@ -2,9 +2,7 @@ import type { Bytes } from './encoding.js';
 
 export interface DerNode {
   tag: number;
-  /** Whole TLV encoding. */
   raw: Bytes;
-  /** Value bytes. */
   content: Bytes;
 }
 

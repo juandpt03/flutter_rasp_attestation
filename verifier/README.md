@@ -74,7 +74,8 @@ const verdict = await verifyAssertion({
 ```
 
 The attestation check validates the `x5c` chain against the pinned Apple App
-Attestation Root CA (`src/apple/root-ca.ts`, source URL inside), the nonce in
+Attestation Root CA (`src/apple/root-ca.ts`, source and fingerprint in
+[`docs/decisions.md`](../docs/decisions.md)), the nonce in
 extension `1.2.840.113635.100.8.2`, the key id, RP ID, counter 0, AAGUID and
 credential id. Development keys are reported as `environment: 'development'`;
 keep them apart from production keys. If the server does not know a key id,

@@ -11,7 +11,6 @@ export interface Certificate {
   notAfter: Date;
   spki: Bytes;
   curve: 'P-256' | 'P-384';
-  /** X9.62 uncompressed point from the subject public key. */
   publicKey: Bytes;
   isCa: boolean;
   extensions: Map<string, Bytes>;
@@ -79,7 +78,6 @@ export function parseCertificate(der: Bytes): Certificate {
   };
 }
 
-/** Validates `chain` (leaf first) up to the pinned `root` at `now`. Throws on any failure. */
 export async function verifyChain(chain: Certificate[], root: Certificate, now: Date): Promise<void> {
   const path = [...chain, root];
   for (let i = 0; i < path.length; i++) {
@@ -108,7 +106,6 @@ export async function verifySignedBy(cert: Certificate, issuer: Certificate): Pr
   );
 }
 
-/** Web Crypto expects ECDSA signatures as r || s, X.509 and App Attest use DER. */
 export function derToRawSignature(der: Bytes, size: number): Bytes {
   const sequence = parseDer(der);
   const raw = new Uint8Array(size * 2);

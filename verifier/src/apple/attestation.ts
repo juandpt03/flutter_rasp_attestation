@@ -47,9 +47,6 @@ const NONCE_EXTENSION = '1.2.840.113635.100.8.2';
 
 const AAGUIDS: Array<[Bytes, AppAttestEnvironment]> = [
   [concat(utf8('appattest'), new Uint8Array(7)), 'production'],
-  // Apple's server validation guide documents "appattestdevelop" while
-  // "Preparing to use the App Attest service" documents "appattestsandbox"
-  // for the same sandbox environment, so both are accepted as development.
   [utf8('appattestdevelop'), 'development'],
   [utf8('appattestsandbox'), 'development'],
 ];
@@ -121,7 +118,6 @@ async function verify(input: AttestationInput): Promise<VerifiedAttestation> {
   };
 }
 
-/** The extension is SEQUENCE { [1] { OCTET STRING nonce } }; take the single octet string. */
 function nonceFromExtension(extension: Bytes): Bytes {
   let node: DerNode = parseDer(extension);
   while (node.tag !== Tag.octetString) {

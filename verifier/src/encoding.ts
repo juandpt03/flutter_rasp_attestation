@@ -33,7 +33,6 @@ export function concat(...parts: Uint8Array[]): Bytes {
   return out;
 }
 
-/** Length-independent of where the first difference is, to avoid timing leaks. */
 export function equalBytes(a: Uint8Array, b: Uint8Array): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
