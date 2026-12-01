@@ -1,3 +1,11 @@
+## 1.0.1
+
+- Internal restructure of the Dart code into clear layers, with stricter
+  analysis and an architecture test. No API or behavior change.
+- README explains how to run the example with a Cloud project number.
+- Reference verifier: real App Attest assertions are now accepted (they
+  set the attested-data flag without carrying credential data).
+
 ## 1.0.0
 
 - First release.
