@@ -1,0 +1,17 @@
+{
+  "name": "flutter-rasp-attestation-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reference server-side verifier for flutter_rasp_attestation tokens (Play Integrity and App Attest). Web Crypto only, runs on Cloudflare Workers.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
