@@ -1,5 +1,5 @@
-/** Tiny CBOR encoder for building test assertions (text keys, byte or uint values). */
-export function encodeCbor(value: Map<string, Uint8Array | number>): Uint8Array<ArrayBuffer> {
+/** Tiny CBOR encoder for building test assertions (text keys; byte, text or uint values). */
+export function encodeCbor(value: Map<string, Uint8Array | number | string>): Uint8Array<ArrayBuffer> {
   const out: number[] = [];
   const head = (major: number, length: number) => {
     if (length < 24) out.push((major << 5) | length);
@@ -13,6 +13,10 @@ export function encodeCbor(value: Map<string, Uint8Array | number>): Uint8Array<
     out.push(...keyBytes);
     if (typeof item === 'number') {
       head(0, item);
+    } else if (typeof item === 'string') {
+      const text = new TextEncoder().encode(item);
+      head(3, text.length);
+      out.push(...text);
     } else {
       head(2, item.length);
       out.push(...item);

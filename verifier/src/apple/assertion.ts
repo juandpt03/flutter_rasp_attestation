@@ -1,7 +1,7 @@
 import { decodeCbor } from '../cbor.js';
 import { base64ToBytes, equalBytes, sha256 } from '../encoding.js';
 import { derToRawSignature } from '../x509.js';
-import { appIdHash, parseAuthenticatorData } from './authenticator-data.js';
+import { type AuthenticatorData, appIdHash, parseAuthenticatorData } from './authenticator-data.js';
 
 export type AssertionFailure = 'format' | 'signature' | 'rpId' | 'counter';
 
@@ -63,7 +63,12 @@ export async function verifyAssertion(input: AssertionInput): Promise<AssertionV
   }
   if (!valid) return { ok: false, failure: 'signature' };
 
-  const auth = parseAuthenticatorData(authenticatorData);
+  let auth: AuthenticatorData;
+  try {
+    auth = parseAuthenticatorData(authenticatorData, { hasCredentialData: false });
+  } catch (error) {
+    return { ok: false, failure: 'format', detail: error instanceof Error ? error.message : undefined };
+  }
   if (!equalBytes(auth.rpIdHash, await appIdHash(input.teamId, input.bundleId))) {
     return { ok: false, failure: 'rpId' };
   }

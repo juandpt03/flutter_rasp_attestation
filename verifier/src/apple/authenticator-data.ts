@@ -13,8 +13,15 @@ export interface AuthenticatorData {
 
 const ATTESTED_CREDENTIAL_DATA = 0x40;
 
-/** WebAuthn authenticator data layout used by App Attest. */
-export function parseAuthenticatorData(data: Bytes): AuthenticatorData {
+/**
+ * WebAuthn authenticator data layout used by App Attest. Only attestations
+ * carry attested credential data: real assertions also set the AT flag but
+ * go straight to the extensions map, so the caller says which one it has.
+ */
+export function parseAuthenticatorData(
+  data: Bytes,
+  { hasCredentialData }: { hasCredentialData: boolean },
+): AuthenticatorData {
   if (data.length < 37) throw new Error('authenticator data too short');
   const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const flags = data[32]!;
@@ -24,7 +31,8 @@ export function parseAuthenticatorData(data: Bytes): AuthenticatorData {
     counter: view.getUint32(33),
   };
   let offset = 37;
-  if (flags & ATTESTED_CREDENTIAL_DATA) {
+  if (hasCredentialData) {
+    if (!(flags & ATTESTED_CREDENTIAL_DATA)) throw new Error('missing attested credential data');
     if (data.length < offset + 18) throw new Error('attested credential data too short');
     parsed.aaguid = data.slice(offset, offset + 16);
     const idLength = view.getUint16(offset + 16);

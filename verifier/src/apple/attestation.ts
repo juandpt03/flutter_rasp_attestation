@@ -102,7 +102,7 @@ async function verify(input: AttestationInput): Promise<VerifiedAttestation> {
   const keyId = base64ToBytes(input.keyId);
   if (!equalBytes(await sha256(leaf.publicKey), keyId)) throw new Failure('keyId');
 
-  const auth = parseAuthenticatorData(authData);
+  const auth = parseAuthenticatorData(authData, { hasCredentialData: true });
   if (!equalBytes(auth.rpIdHash, await appIdHash(input.teamId, input.bundleId))) throw new Failure('rpId');
   if (auth.counter !== 0) throw new Failure('counter');
   const environment = AAGUIDS.find(([aaguid]) => auth.aaguid && equalBytes(auth.aaguid, aaguid))?.[1];

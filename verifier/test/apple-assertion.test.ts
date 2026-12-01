@@ -16,7 +16,18 @@ async function deviceKey() {
 async function makeAssertion(privateKey: CryptoKey, counter: number, clientDataHash: Uint8Array, rpBundle = bundleId) {
   const counterBytes = new Uint8Array(4);
   new DataView(counterBytes.buffer).setUint32(0, counter);
-  const authenticatorData = concat(await appIdHash(teamId, rpBundle), new Uint8Array([0]), counterBytes);
+  // Same shape a real iPhone sends: AT and ED flags set, no credential data,
+  // then the extensions map.
+  const extensions = encodeCbor(new Map<string, string | Uint8Array>([
+    ['apple_bundle_version_01', '1'],
+    ['apple_validation_category_01', new Uint8Array([3, 0, 0, 0])],
+  ]));
+  const authenticatorData = concat(
+    await appIdHash(teamId, rpBundle),
+    new Uint8Array([0xc0]),
+    counterBytes,
+    extensions,
+  );
   const nonce = await sha256(authenticatorData, clientDataHash);
   const raw = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, nonce));
   return bytesToBase64(
