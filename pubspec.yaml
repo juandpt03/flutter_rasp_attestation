@@ -1,0 +1,37 @@
+name: flutter_rasp_attestation
+description: "Server-verifiable app and device attestation for Flutter, with Google Play Integrity on Android and Apple App Attest on iOS. Companion to flutter_rasp."
+version: 1.0.0
+homepage: https://juandpt.dev
+repository: https://github.com/juandpt03/flutter_rasp_attestation
+issue_tracker: https://github.com/juandpt03/flutter_rasp_attestation/issues
+topics:
+  - security
+  - attestation
+  - play-integrity
+  - app-attest
+  - flutter-plugin
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.11.0
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^30.0.4
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.juandpt.flutter_rasp_attestation
+        pluginClass: FlutterRaspAttestationPlugin
+      ios:
+        pluginClass: FlutterRaspAttestationPlugin
