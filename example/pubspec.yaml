@@ -1,0 +1,27 @@
+name: flutter_rasp_attestation_example
+description: "Demonstrates how to use the flutter_rasp_attestation plugin."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_rasp_attestation:
+    path: ../
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  config:
+    enable-swift-package-manager: true
+  uses-material-design: true
