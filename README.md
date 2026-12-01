@@ -18,12 +18,12 @@ Google or Apple and cannot be produced on the device.
 
 ### Android
 
-1. In Google Cloud, enable the **Play Integrity API** in a project and note its
-   **project number** (Project info).
-2. In Play Console, open **Test and release > App integrity**, and link that
-   Cloud project to your app.
+1. In Play Console, open your app, go to **Protected with Play**, select
+   **Get started** next to **Play Integrity API** and **Link Cloud project**.
+   Linking enables the Play Integrity API in that Google Cloud project.
+2. Note the Cloud **project number** (Google Cloud console, Project info) and
+   pass it to `AttestationConfig`.
 3. Create a service account in the same Cloud project for your backend.
-4. Pass the project number to `AttestationConfig`.
 
 Tokens report `PLAY_RECOGNIZED` only for builds installed from Google Play
 (an internal testing track works). The default quota is 10,000 requests per
