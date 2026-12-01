@@ -4,19 +4,74 @@ import 'dart:typed_data';
 import 'package:flutter_rasp_attestation/flutter_rasp_attestation.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pass your own value with
-/// `--dart-define=CLOUD_PROJECT_NUMBER=<number>` to attest on Android.
-const int _cloudProjectNumber = int.fromEnvironment('CLOUD_PROJECT_NUMBER');
-
 void main() {
-  FlutterRaspAttestation.instance.configure(
-    AttestationConfig(
-      androidCloudProjectNumber: _cloudProjectNumber > 0
-          ? _cloudProjectNumber
-          : null,
-    ),
-  );
+  FlutterRaspAttestation.instance.configure(ExampleConfig.attestation);
   runApp(const AttestationExampleApp());
+}
+
+abstract final class ExampleConfig {
+  static const String cloudProjectNumberKey = 'CLOUD_PROJECT_NUMBER';
+  static const int cloudProjectNumber = int.fromEnvironment(
+    cloudProjectNumberKey,
+  );
+  static final AttestationConfig attestation = cloudProjectNumber > 0
+      ? AttestationConfig(androidCloudProjectNumber: cloudProjectNumber)
+      : const AttestationConfig();
+  static const int demoChallengeLength = 32;
+  static const int byteValues = 256;
+  static const int tokenPreviewLength = 24;
+}
+
+abstract final class ExampleStrings {
+  static const String appTitle = 'Attestation example';
+  static const String screenTitle = 'Attestation';
+  static const String attest = 'Attest';
+  static const String attesting = 'Attesting…';
+  static const String resetKey = 'Reset key (iOS)';
+  static const String status = 'Status';
+  static const String platform = 'Platform';
+  static const String token = 'Token';
+  static const String keyId = 'Key id';
+  static const String firstAttestation = 'First attestation';
+  static const String errorCode = 'Error code';
+  static const String absent = '-';
+
+  static String tokenPreview(String token) {
+    final length = min(ExampleConfig.tokenPreviewLength, token.length);
+    return '${token.substring(0, length)}… (${token.length} chars)';
+  }
+}
+
+abstract final class ExampleKeys {
+  static const Key attest = Key('attest');
+}
+
+abstract final class ExampleLayout {
+  static const Color seed = Colors.teal;
+  static const EdgeInsets page = EdgeInsets.all(16);
+  static const EdgeInsets row = EdgeInsets.symmetric(vertical: 6);
+  static const double gap = 8;
+  static const double sectionGap = 24;
+  static const double labelWidth = 140;
+  static const TextStyle label = TextStyle(fontWeight: FontWeight.w600);
+}
+
+sealed class AttestationView {
+  const AttestationView();
+}
+
+final class AttestationIdle extends AttestationView {
+  const AttestationIdle();
+}
+
+final class AttestationRunning extends AttestationView {
+  const AttestationRunning();
+}
+
+final class AttestationDone extends AttestationView {
+  const AttestationDone(this.result);
+
+  final AttestationResult result;
 }
 
 class AttestationExampleApp extends StatelessWidget {
@@ -25,8 +80,8 @@ class AttestationExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Attestation example',
-      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      title: ExampleStrings.appTitle,
+      theme: ThemeData(colorSchemeSeed: ExampleLayout.seed),
       home: const AttestationScreen(),
     );
   }
@@ -40,80 +95,99 @@ class AttestationScreen extends StatefulWidget {
 }
 
 class _AttestationScreenState extends State<AttestationScreen> {
-  AttestationResult? _result;
-  bool _running = false;
+  AttestationView _view = const AttestationIdle();
 
-  // A real app must use a single-use challenge issued by its server.
-  Uint8List _randomChallenge() {
+  Uint8List _demoChallenge() {
     final random = Random.secure();
     return Uint8List.fromList(
-      List<int>.generate(32, (_) => random.nextInt(256)),
+      List<int>.generate(
+        ExampleConfig.demoChallengeLength,
+        (_) => random.nextInt(ExampleConfig.byteValues),
+      ),
     );
   }
 
   Future<void> _attest() async {
-    setState(() => _running = true);
+    setState(() => _view = const AttestationRunning());
     final result = await FlutterRaspAttestation.instance.attest(
-      challenge: _randomChallenge(),
+      challenge: _demoChallenge(),
     );
     if (!mounted) return;
-    setState(() {
-      _result = result;
-      _running = false;
-    });
+    setState(() => _view = AttestationDone(result));
   }
 
   Future<void> _resetKey() async {
     await FlutterRaspAttestation.instance.resetKey();
     if (!mounted) return;
-    setState(() => _result = null);
+    setState(() => _view = const AttestationIdle());
   }
 
   @override
   Widget build(BuildContext context) {
-    final result = _result;
-    final token = result?.token;
+    final view = _view;
+    final running = view is AttestationRunning;
     return Scaffold(
-      appBar: AppBar(title: const Text('Attestation')),
+      appBar: AppBar(title: const Text(ExampleStrings.screenTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: ExampleLayout.page,
         children: [
           FilledButton(
-            key: const Key('attest'),
-            onPressed: _running ? null : _attest,
-            child: Text(_running ? 'Attesting…' : 'Attest'),
+            key: ExampleKeys.attest,
+            onPressed: running ? null : _attest,
+            child: Text(
+              running ? ExampleStrings.attesting : ExampleStrings.attest,
+            ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: ExampleLayout.gap),
           OutlinedButton(
-            onPressed: _running ? null : _resetKey,
-            child: const Text('Reset key (iOS)'),
+            onPressed: running ? null : _resetKey,
+            child: const Text(ExampleStrings.resetKey),
           ),
-          const SizedBox(height: 24),
-          if (result != null) ...[
-            _Row(label: 'Status', value: result.status.name),
-            _Row(label: 'Platform', value: result.platform.name),
-            _Row(
-              label: 'Token',
-              value: token == null
-                  ? '-'
-                  : '${token.substring(0, min(24, token.length))}… '
-                        '(${token.length} chars)',
-            ),
-            _Row(label: 'Key id', value: result.keyId ?? '-'),
-            _Row(
-              label: 'First attestation',
-              value: result.isFirstAttestation.toString(),
-            ),
-            _Row(label: 'Error code', value: result.errorCode ?? '-'),
-          ],
+          const SizedBox(height: ExampleLayout.sectionGap),
+          if (view is AttestationDone) ResultSummary(result: view.result),
         ],
       ),
     );
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row({required this.label, required this.value});
+class ResultSummary extends StatelessWidget {
+  const ResultSummary({required this.result, super.key});
+
+  final AttestationResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final token = result.token;
+    return Column(
+      children: [
+        ResultRow(label: ExampleStrings.status, value: result.status.name),
+        ResultRow(label: ExampleStrings.platform, value: result.platform.name),
+        ResultRow(
+          label: ExampleStrings.token,
+          value: token == null
+              ? ExampleStrings.absent
+              : ExampleStrings.tokenPreview(token),
+        ),
+        ResultRow(
+          label: ExampleStrings.keyId,
+          value: result.keyId ?? ExampleStrings.absent,
+        ),
+        ResultRow(
+          label: ExampleStrings.firstAttestation,
+          value: result.isFirstAttestation.toString(),
+        ),
+        ResultRow(
+          label: ExampleStrings.errorCode,
+          value: result.errorCode ?? ExampleStrings.absent,
+        ),
+      ],
+    );
+  }
+}
+
+class ResultRow extends StatelessWidget {
+  const ResultRow({required this.label, required this.value, super.key});
 
   final String label;
   final String value;
@@ -121,16 +195,13 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: ExampleLayout.row,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 140,
-            child: Text(
-              label,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
+            width: ExampleLayout.labelWidth,
+            child: Text(label, style: ExampleLayout.label),
           ),
           Expanded(child: SelectableText(value)),
         ],
