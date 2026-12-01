@@ -38,3 +38,6 @@ ios/.symlinks/
 
 # Reference verifier ships in the repository, not in the pub package
 verifier/
+
+# Repository rationale, not part of the pub package
+docs/

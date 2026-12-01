@@ -1,8 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter_rasp_attestation/flutter_rasp_attestation.dart';
-// ignore: implementation_imports
-import 'package:flutter_rasp_attestation/src/flutter_rasp_attestation_platform_interface.dart';
+import 'package:flutter_rasp_attestation/src/domain/domain.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 class AttestCall {
@@ -16,20 +14,26 @@ class AttestCall {
 class FakeAttestationPlatform
     with MockPlatformInterfaceMixin
     implements FlutterRaspAttestationPlatform {
-  FakeAttestationPlatform({AttestationResult? result})
-    : result =
-          result ??
-          const AttestationResult(
-            status: AttestationStatus.ok,
-            platform: AttestationPlatform.playIntegrity,
-            token: 'token',
-          );
+  FakeAttestationPlatform({
+    this.result = const AttestationResult(
+      status: AttestationStatus.ok,
+      platform: AttestationPlatform.playIntegrity,
+      token: 'token',
+    ),
+  });
 
   AttestationResult result;
   Object? error;
   final List<AttestCall> attestCalls = <AttestCall>[];
   final List<int?> prepareCalls = <int?>[];
   int resetKeyCalls = 0;
+
+  void _throwPending() {
+    final failure = error;
+    if (failure != null) {
+      Error.throwWithStackTrace(failure, StackTrace.current);
+    }
+  }
 
   @override
   Future<AttestationResult> attest({
@@ -40,22 +44,19 @@ class FakeAttestationPlatform
     attestCalls.add(
       AttestCall(challenge, requestData, androidCloudProjectNumber),
     );
-    final failure = error;
-    if (failure != null) throw failure;
+    _throwPending();
     return result;
   }
 
   @override
   Future<void> prepare({int? androidCloudProjectNumber}) async {
     prepareCalls.add(androidCloudProjectNumber);
-    final failure = error;
-    if (failure != null) throw failure;
+    _throwPending();
   }
 
   @override
   Future<void> resetKey() async {
     resetKeyCalls++;
-    final failure = error;
-    if (failure != null) throw failure;
+    _throwPending();
   }
 }

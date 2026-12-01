@@ -6,8 +6,11 @@
 /// decides on its own whether it is trustworthy.
 library;
 
-export 'src/enums/attestation_platform.dart';
-export 'src/enums/attestation_status.dart';
-export 'src/flutter_rasp_attestation.dart';
-export 'src/models/attestation_config.dart';
-export 'src/models/attestation_result.dart';
+export 'package:flutter_rasp_attestation/src/app/app.dart'
+    show FlutterRaspAttestation;
+export 'package:flutter_rasp_attestation/src/domain/domain.dart'
+    show
+        AttestationConfig,
+        AttestationPlatform,
+        AttestationResult,
+        AttestationStatus;

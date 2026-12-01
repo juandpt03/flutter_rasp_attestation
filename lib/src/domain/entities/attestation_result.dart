@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart';
+/// @docImport 'package:flutter_rasp_attestation/src/app/app.dart';
+library;
 
-import '../enums/attestation_platform.dart';
-import '../enums/attestation_status.dart';
+import 'package:flutter_rasp_attestation/src/domain/enums/enums.dart';
+import 'package:meta/meta.dart';
 
 /// Result of [FlutterRaspAttestation.attest].
 @immutable
@@ -67,9 +68,12 @@ class AttestationResult {
   );
 
   @override
-  String toString() =>
-      'AttestationResult(status: ${status.name}, platform: ${platform.name}, '
-      'token: ${token == null ? null : '${token!.length} chars'}, '
-      'keyId: $keyId, isFirstAttestation: $isFirstAttestation, '
-      'errorCode: $errorCode)';
+  String toString() {
+    final evidence = token;
+    return 'AttestationResult(status: ${status.name}, '
+        'platform: ${platform.name}, '
+        'token: ${evidence == null ? null : '${evidence.length} chars'}, '
+        'keyId: $keyId, isFirstAttestation: $isFirstAttestation, '
+        'errorCode: $errorCode)';
+  }
 }

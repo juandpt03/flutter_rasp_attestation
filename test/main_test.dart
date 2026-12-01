@@ -1,19 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'codec/main_tests.dart' as codec_main;
-import 'enums/main_tests.dart' as enums_main;
-import 'flutter_rasp_attestation_pigeon_test.dart'
-    as flutter_rasp_attestation_pigeon_test;
-import 'flutter_rasp_attestation_test.dart' as flutter_rasp_attestation_test;
-import 'models/main_tests.dart' as models_main;
+import 'app/main_tests.dart' as app_main;
+import 'architecture/main_tests.dart' as architecture_main;
+import 'domain/main_tests.dart' as domain_main;
+import 'infrastructure/main_tests.dart' as infrastructure_main;
 
 void main() {
-  group('codec', codec_main.main);
-  group('enums', enums_main.main);
-  group(
-    'flutter_rasp_attestation_pigeon_test',
-    flutter_rasp_attestation_pigeon_test.main,
-  );
-  group('flutter_rasp_attestation_test', flutter_rasp_attestation_test.main);
-  group('models', models_main.main);
+  group('app', app_main.main);
+  group('architecture', architecture_main.main);
+  group('domain', domain_main.main);
+  group('infrastructure', infrastructure_main.main);
 }

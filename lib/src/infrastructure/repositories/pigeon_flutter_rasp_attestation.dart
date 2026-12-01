@@ -1,11 +1,9 @@
-import 'package:flutter/foundation.dart';
+import 'dart:typed_data';
 
-import 'codec/attestation_codec.dart';
-import 'flutter_rasp_attestation_platform_interface.dart';
-import 'generated/attestation_api.g.dart';
-import 'models/attestation_result.dart';
+import 'package:flutter_rasp_attestation/src/domain/domain.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/codec/codec.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/generated/generated.dart';
 
-/// Pigeon-based implementation of [FlutterRaspAttestationPlatform].
 class PigeonFlutterRaspAttestation extends FlutterRaspAttestationPlatform {
   PigeonFlutterRaspAttestation({FlutterRaspAttestationHostApi? hostApi})
     : _hostApi = hostApi ?? FlutterRaspAttestationHostApi();

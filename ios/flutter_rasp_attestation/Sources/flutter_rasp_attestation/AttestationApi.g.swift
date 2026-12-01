@@ -230,9 +230,6 @@ struct AttestRequestMessage: Hashable, CustomStringConvertible {
   }
 }
 
-/// `status` is one of `ok | unsupported | unavailable | rateLimited | failed`
-/// and `platform` one of `playIntegrity | appAttest`; Dart decodes both.
-///
 /// Generated class from Pigeon that represents data sent in messages.
 struct AttestResultMessage: Hashable, CustomStringConvertible {
   var status: String

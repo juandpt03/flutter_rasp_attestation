@@ -1,3 +1,7 @@
+/// @docImport 'package:flutter_rasp_attestation/src/app/app.dart';
+/// @docImport 'package:flutter_rasp_attestation/src/domain/entities/entities.dart';
+library;
+
 /// Outcome of [FlutterRaspAttestation.attest].
 ///
 /// Only [ok] carries a token. The other values describe why no token

@@ -238,12 +238,7 @@ data class AttestRequestMessage (
   }
 }
 
-/**
- * `status` is one of `ok | unsupported | unavailable | rateLimited | failed`
- * and `platform` one of `playIntegrity | appAttest`; Dart decodes both.
- *
- * Generated class from Pigeon that represents data sent in messages.
- */
+/** Generated class from Pigeon that represents data sent in messages. */
 data class AttestResultMessage (
   val status: String,
   val platform: String,

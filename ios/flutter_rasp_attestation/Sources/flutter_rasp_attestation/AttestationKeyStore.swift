@@ -1,9 +1,6 @@
 import Foundation
 import Security
 
-/// App Attest key identifier persisted in the Keychain. Keys cannot be
-/// recovered once their identifier is lost, and they do not survive a
-/// reinstall, device migration or backup restore.
 struct StoredAttestationKey: Codable, Equatable {
     let keyId: String
     let attested: Bool

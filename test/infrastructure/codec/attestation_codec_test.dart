@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_rasp_attestation/flutter_rasp_attestation.dart';
-import 'package:flutter_rasp_attestation/src/codec/attestation_codec.dart';
-import 'package:flutter_rasp_attestation/src/generated/attestation_api.g.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/infrastructure.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 AttestResultMessage message({

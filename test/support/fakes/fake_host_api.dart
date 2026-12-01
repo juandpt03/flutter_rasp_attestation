@@ -1,16 +1,16 @@
-import 'package:flutter_rasp_attestation/src/generated/attestation_api.g.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/infrastructure.dart';
 
 class FakeHostApi extends FlutterRaspAttestationHostApi {
   FakeHostApi(this.response);
 
   AttestResultMessage response;
-  AttestRequestMessage? lastRequest;
+  final List<AttestRequestMessage> requests = <AttestRequestMessage>[];
   final List<int?> prepareCalls = <int?>[];
   int resetKeyCalls = 0;
 
   @override
   Future<AttestResultMessage> attest(AttestRequestMessage request) async {
-    lastRequest = request;
+    requests.add(request);
     return response;
   }
 

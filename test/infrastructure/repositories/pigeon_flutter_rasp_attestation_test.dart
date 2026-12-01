@@ -1,12 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter_rasp_attestation/flutter_rasp_attestation.dart';
-import 'package:flutter_rasp_attestation/src/flutter_rasp_attestation_pigeon.dart';
-import 'package:flutter_rasp_attestation/src/generated/attestation_api.g.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/infrastructure.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/challenge.dart';
-import 'support/fakes/fake_host_api.dart';
+import '../../support/challenge.dart';
+import '../../support/fakes/fake_host_api.dart';
 
 FakeHostApi okHostApi() => FakeHostApi(
   AttestResultMessage(
@@ -30,7 +29,7 @@ void main() {
       androidCloudProjectNumber: 99,
     );
 
-    final request = hostApi.lastRequest!;
+    final request = hostApi.requests.single;
     expect(request.challenge, challenge);
     expect(request.requestData, requestData);
     expect(request.androidCloudProjectNumber, 99);

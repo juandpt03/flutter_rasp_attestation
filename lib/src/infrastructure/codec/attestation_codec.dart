@@ -1,12 +1,7 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_rasp_attestation/src/domain/domain.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/generated/generated.dart';
 
-import '../enums/attestation_platform.dart';
-import '../enums/attestation_status.dart';
-import '../generated/attestation_api.g.dart';
-import '../models/attestation_result.dart';
-
-/// Decodes a native status name; unknown names become
-/// [AttestationStatus.failed] so a newer native side never crashes Dart.
 AttestationStatus decodeStatus(String name) {
   for (final status in AttestationStatus.values) {
     if (status.name == name) return status;
@@ -14,7 +9,6 @@ AttestationStatus decodeStatus(String name) {
   return AttestationStatus.failed;
 }
 
-/// Decodes a native platform name, falling back to the running platform.
 AttestationPlatform decodePlatform(String name) {
   for (final platform in AttestationPlatform.values) {
     if (platform.name == name) return platform;
@@ -22,7 +16,6 @@ AttestationPlatform decodePlatform(String name) {
   return currentAttestationPlatform();
 }
 
-/// Provider expected on the platform the app runs on.
 AttestationPlatform currentAttestationPlatform() {
   if (kIsWeb) return AttestationPlatform.none;
   return switch (defaultTargetPlatform) {
@@ -32,8 +25,6 @@ AttestationPlatform currentAttestationPlatform() {
   };
 }
 
-/// Maps the Pigeon message to the public result. A token is only kept
-/// for [AttestationStatus.ok], so callers can trust `token != null`.
 AttestationResult resultFromMessage(AttestResultMessage message) {
   final status = decodeStatus(message.status);
   final ok = status == AttestationStatus.ok;

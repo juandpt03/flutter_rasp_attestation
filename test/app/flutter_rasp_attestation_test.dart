@@ -1,25 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_rasp_attestation/flutter_rasp_attestation.dart';
-// ignore: implementation_imports
-import 'package:flutter_rasp_attestation/src/flutter_rasp_attestation_pigeon.dart';
-// ignore: implementation_imports
-import 'package:flutter_rasp_attestation/src/flutter_rasp_attestation_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/challenge.dart';
-import 'support/fakes/fake_attestation_platform.dart';
-import 'support/fresh_attestation.dart';
-import 'support/platform_override.dart';
+import '../support/challenge.dart';
+import '../support/fakes/fake_attestation_platform.dart';
+import '../support/fresh_attestation.dart';
+import '../support/platform_override.dart';
 
 void main() {
-  test('uses the Pigeon implementation by default', () {
-    expect(
-      FlutterRaspAttestationPlatform.instance,
-      isA<PigeonFlutterRaspAttestation>(),
-    );
-  });
-
   group('configure', () {
     test('starts with an empty configuration', () {
       final attestation = freshAttestation();
@@ -28,14 +17,9 @@ void main() {
     });
 
     test('replaces the configuration', () {
-      final attestation = freshAttestation();
-
-      attestation.configure(
-        const AttestationConfig(androidCloudProjectNumber: 1),
-      );
-      attestation.configure(
-        const AttestationConfig(androidCloudProjectNumber: 2),
-      );
+      final attestation = freshAttestation()
+        ..configure(const AttestationConfig(androidCloudProjectNumber: 1))
+        ..configure(const AttestationConfig(androidCloudProjectNumber: 2));
 
       expect(attestation.config.androidCloudProjectNumber, 2);
     });

@@ -2,14 +2,11 @@ import CryptoKit
 import DeviceCheck
 import Foundation
 
-/// App Attest state machine: the first call attests a new key, later
-/// calls sign assertions with it.
 final class AppAttestor {
     private static let platform = "appAttest"
 
     private let service = DCAppAttestService.shared
     private let store = AttestationKeyStore()
-    // One flow at a time, so two first calls never create two keys.
     private let queue = DispatchQueue(label: "com.juandpt.flutter_rasp_attestation", qos: .userInitiated)
 
     func attest(
@@ -34,7 +31,6 @@ final class AppAttestor {
         }
     }
 
-    /// Binding shared with Android and the backend: SHA-256(challenge || requestData).
     static func clientDataHash(_ challenge: Data, _ requestData: Data?) -> Data {
         var sha256 = SHA256()
         sha256.update(data: challenge)
@@ -86,8 +82,6 @@ final class AppAttestor {
                 return
             }
             let code = Self.code(of: error)
-            // Apple: retry later with the same key on serverUnavailable,
-            // discard the key on any other attestation error.
             if code != .serverUnavailable { store.delete() }
             if code == .invalidKey && retryOnInvalidKey {
                 run(clientDataHash: clientDataHash, retryOnInvalidKey: false, completion: completion)

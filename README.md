@@ -81,6 +81,16 @@ bytes. Everything else is a status:
 before you need a token, not on every launch. `resetKey()` makes iOS attest a
 new key, for example when your backend no longer knows the current one.
 
+## Example
+
+The example app attests with a challenge generated on the device. Pass your
+Cloud project number to try it on Android:
+
+```bash
+cd example
+flutter run --dart-define=CLOUD_PROJECT_NUMBER=123456789012
+```
+
 ## What the backend must verify
 
 The binding is `SHA-256(challenge || requestData)`. Android sends it as

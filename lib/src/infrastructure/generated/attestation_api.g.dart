@@ -152,8 +152,6 @@ class AttestRequestMessage {
   }
 }
 
-/// `status` is one of `ok | unsupported | unavailable | rateLimited | failed`
-/// and `platform` one of `playIntegrity | appAttest`; Dart decodes both.
 class AttestResultMessage {
   AttestResultMessage({
     required this.status,

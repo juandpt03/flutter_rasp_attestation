@@ -11,7 +11,6 @@ import com.google.android.play.core.integrity.StandardIntegrityManager.StandardI
 import com.google.android.play.core.integrity.model.StandardIntegrityErrorCode
 import java.util.concurrent.Executor
 
-/** Play Integrity standard requests with a lazily prepared, cached token provider. */
 internal class PlayIntegrityAttestor(context: Context, private val executor: Executor) {
 
     private val appContext = context.applicationContext
@@ -93,10 +92,7 @@ internal class PlayIntegrityAttestor(context: Context, private val executor: Exe
         refresh: Boolean,
     ): Task<StandardIntegrityTokenProvider> = synchronized(lock) {
         val current = providerTask
-        val reusable = current != null &&
-            providerProject == cloudProjectNumber &&
-            !(current.isComplete && !current.isSuccessful)
-        if (!refresh && reusable) return current!!
+        if (!refresh && current != null && isReusable(current, cloudProjectNumber)) return current
         val task = manager.prepareIntegrityToken(
             PrepareIntegrityTokenRequest.builder()
                 .setCloudProjectNumber(cloudProjectNumber)
@@ -106,6 +102,11 @@ internal class PlayIntegrityAttestor(context: Context, private val executor: Exe
         providerProject = cloudProjectNumber
         task
     }
+
+    private fun isReusable(
+        task: Task<StandardIntegrityTokenProvider>,
+        cloudProjectNumber: Long,
+    ): Boolean = providerProject == cloudProjectNumber && !(task.isComplete && !task.isSuccessful)
 
     private fun failure(error: Exception?): AttestResultMessage {
         if (error is StandardIntegrityException) {

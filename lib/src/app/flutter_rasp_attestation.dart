@@ -1,12 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-
-import 'codec/attestation_codec.dart';
-import 'enums/attestation_platform.dart';
-import 'enums/attestation_status.dart';
-import 'flutter_rasp_attestation_platform_interface.dart';
-import 'models/attestation_config.dart';
-import 'models/attestation_result.dart';
+import 'package:flutter_rasp_attestation/src/app/attestation_platform_registry.dart';
+import 'package:flutter_rasp_attestation/src/domain/domain.dart';
+import 'package:flutter_rasp_attestation/src/infrastructure/infrastructure.dart';
 
 /// Entry point of flutter_rasp_attestation.
 ///
@@ -29,7 +25,7 @@ class FlutterRaspAttestation {
   static const int minChallengeLength = 16;
 
   FlutterRaspAttestationPlatform get _platform =>
-      FlutterRaspAttestationPlatform.instance;
+      AttestationPlatformRegistry.instance;
 
   AttestationConfig _config = const AttestationConfig();
 
@@ -38,6 +34,7 @@ class FlutterRaspAttestation {
 
   /// Sets the configuration. Call it once before [attest]; calling it
   /// again replaces the previous configuration.
+  // ignore: use_setters_to_change_properties
   void configure(AttestationConfig config) {
     _config = config;
   }

@@ -10,7 +10,6 @@ internal object AttestationStatus {
     const val FAILED = "failed"
 }
 
-/** Maps StandardIntegrityErrorCode values to the status contract shared with Dart. */
 internal object IntegrityErrors {
     const val MISSING_CLOUD_PROJECT_NUMBER = "MISSING_CLOUD_PROJECT_NUMBER"
 

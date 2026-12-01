@@ -1,4 +1,8 @@
-import 'package:flutter/foundation.dart';
+/// @docImport 'package:flutter_rasp_attestation/src/app/app.dart';
+/// @docImport 'package:flutter_rasp_attestation/src/domain/enums/enums.dart';
+library;
+
+import 'package:meta/meta.dart';
 
 /// Settings for [FlutterRaspAttestation.configure].
 @immutable
@@ -25,5 +29,6 @@ class AttestationConfig {
 
   @override
   String toString() =>
-      'AttestationConfig(androidCloudProjectNumber: $androidCloudProjectNumber)';
+      'AttestationConfig('
+      'androidCloudProjectNumber: $androidCloudProjectNumber)';
 }
